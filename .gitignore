@@ -1,0 +1,6 @@
+.DS_Store
+*.app/
+swift-cache/
+verify-rows
+node_modules/
+.env*
