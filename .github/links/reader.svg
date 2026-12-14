@@ -1,0 +1,6 @@
+<svg width="148" height="44" viewBox="0 0 148 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="打开提词器">
+  <title>打开提词器</title>
+  <rect x=".5" y=".5" width="147" height="43" rx="9" fill="#f1f6ff" stroke="#c7d8f9"/>
+  <g transform="translate(15 12) scale(.84)" color="#12387e" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 9v6"/></g>
+  <text fill="#12387e" x="87" y="27.3" font-size="15" font-weight="600" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">打开提词器</text>
+</svg>

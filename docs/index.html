@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8faff">
+  <meta name="description" content="随声提词是一款跟着语速走的提词器。粘贴稿件，选择语音跟读、声控滚动或定速滚动，就能在手机和电脑上练习口播。">
+  <link rel="canonical" href="https://qihang960812-netizen.github.io/suisheng-teleprompter/">
+  <meta property="og:image" content="https://qihang960812-netizen.github.io/suisheng-teleprompter/media/trailer.webp">
+  <title>随声提词 · 你说到哪，就跟到哪</title>
+  <link rel="icon" href="reader/icon-192.png">
+  <link rel="apple-touch-icon" href="reader/icon-180.png">
+  <link rel="preload" href="media/titanium.webp" as="image">
+  <link rel="stylesheet" href="main.css?v=kit1">
+  <script src="main.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.2 4a1.45 1.45 0 0 1 2.2-1.23l13 8a1.45 1.45 0 0 1 0 2.46l-13 8A1.45 1.45 0 0 1 6.2 20Z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4.4"/></symbol>
+ <symbol id="wave" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4"/></symbol>
+ <symbol id="volume" viewBox="0 0 24 24"><path d="M2 13h5l2-8 5 14 2-9 2 3h4"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M9 2h6m-3 11 3-4"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M4 5v14M19 5 9 12l10 7Z" fill="currentColor" stroke-width="2.3"/></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="M13 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6M9 16l1-4L19 2a2.13 2.13 0 0 1 3 3L12 15 9 16Zm10-13 3 3"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v4m11-5h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m11-5v4a1 1 0 0 1-1 1h-4"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></symbol>
+ <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<header class="mast" id="top">
+ <nav class="wrap">
+  <a href="#top" class="brand" aria-label="随声提词首页"><img src="media/suisheng.svg" width="36" height="36" alt="">随声提词</a>
+  <a class="jump" href="#modes">提词模式</a>
+  <a class="jump" href="#help">使用帮助</a>
+  <a class="kit-link" href="media/suisheng-kit.zip" download="随声提词-完整体验包.zip" aria-label="下载完整体验包，ZIP，约 21 MB">下载<span>体验包</span></a>
+  <a class="small-cta" href="reader/index.html">打开提词器</a>
+ </nav>
+</header>
+<main>
+ <section class="hero">
+  <div class="wrap hero-stage">
+   <div class="statement">
+    <h1>你说到哪，<br>就跟到哪。</h1>
+    <p>读过的字渐暗，下一句自动跟上。<br>停下来想一想，稿子也会等你。</p>
+    <div class="actions">
+     <a class="cta" href="reader/index.html">开始提词</a>
+     <button class="watch" data-watch><span class="circle"><svg><use href="#play"/></svg></span>观看宣传片<span class="duration">0:54</span></button>
+    </div>
+   </div>
+   <div class="product" id="product" role="img" aria-label="随声提词手机界面演示。蓝色读稿线停在当前句，已读的字逐渐变暗。">
+    <div class="air" aria-hidden="true"></div>
+    <div class="under"></div>
+    <div class="shell" aria-hidden="true">
+     <img src="media/titanium.webp" width="1400" height="2100" class="case" alt="" fetchpriority="high">
+     <div class="display">
+      <div class="os"><b>9:41</b><div class="lens"></div><svg width="71" height="14" viewBox="0 0 71 14" style="fill:currentColor;stroke:none"><rect x="0" y="8" width="3.3" height="5" rx="1"/><rect x="5" y="6" width="3.3" height="7" rx="1"/><rect x="10" y="3.5" width="3.3" height="9.5" rx="1"/><rect x="15" y="1" width="3.3" height="12" rx="1"/><g stroke="white" stroke-width="2.4" fill="none"><path d="M23 5q8-7 16 0M26 8q5-4.5 10 0M29 11q2-2.2 4 0"/></g><circle cx="31" cy="11.9" r="1.3"/><rect x="45" y="1.2" width="23" height="11.6" rx="3.6" fill="none" stroke="#aaa"/><rect x="46.6" y="2.8" width="19.8" height="8.4" rx="2.2"/><path d="M69.5 5q3 2 0 4Z"/></svg></div>
+      <div class="device-nav"><img src="media/suisheng.svg" width="31" height="31" alt=""><strong>随声提词</strong><svg><use href="#edit"/></svg>编辑稿子<svg><use href="#expand"/></svg></div>
+      <div class="paper"><div class="band"></div><div class="words" id="spoken"></div></div>
+      <div class="cue-foot"><svg width="36" height="22" viewBox="0 0 36 22"><path d="M6 4 18 12 30 4" stroke="#7fbaff66"/><path d="M6 10 18 18 30 10" stroke="#9edcff"/></svg>
+        <div id="heard">听到「看着镜头」</div>
+        <div class="devInfo"><svg><use href="#wave"/></svg>语音跟读<svg><use href="#chev"/></svg><div class="level" id="smallMeter"></div><span id="secs">00:02</span><span id="pct">12%</span></div>
+        <div class="track"><i></i></div>
+        <div class="transport"><span><svg><use href="#back"/></svg></span><b><svg><use href="#pause"/></svg>暂停</b><span>Aa</span></div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="wrap modes" id="modes">
+  <div class="picker">
+   <h2>按你的节奏读。</h2>
+   <div class="choices" role="group" aria-label="选择演示模式">
+    <button data-mode="speech" aria-pressed="true"><svg><use href="#wave"/></svg>语音跟读</button>
+    <button data-mode="voice" aria-pressed="false"><svg><use href="#volume"/></svg>声控滚动</button>
+    <button data-mode="auto" aria-pressed="false"><svg><use href="#clock"/></svg>定速滚动</button>
+   </div>
+   <div class="explain" aria-live="polite"><h3 id="demoTitle">读到哪个字，就跟到哪个字。</h3><p id="demoCopy">按稿子练习时，语音识别会找到你正在读的位置。想重来，轻点那一行就好。</p></div>
+   <a id="openMode" class="modeLink" href="reader/index.html?mode=speech">使用语音跟读</a>
+  </div>
+  <div class="example" id="preview" role="group" aria-label="可操作的提词效果演示">
+   <div class="exampleTop"><span>示例稿</span><span id="activity">模拟跟读</span><div class="level" id="bigMeter"></div></div>
+   <div class="readArea"><div class="band"></div><div id="sampleLines"></div></div>
+   <div class="playBar">
+    <button class="replay" aria-label="回到示例开头" title="回到开头"><svg><use href="#back"/></svg></button>
+    <button class="go" id="playSample" aria-label="播放演示"><svg><use href="#play"/></svg></button>
+    <label id="variable">语速<input type="range" id="rate" min="90" max="330" step="5" value="180" aria-label="演示语速"><output for="rate" id="rateLabel">180 字/分</output></label>
+    <span class="lesson" id="lesson">轻点任意一行重读</span>
+   </div>
+  </div>
+ </section>
+
+ <section class="support" id="help">
+  <div class="wrap answers">
+   <h2>使用帮助</h2>
+   <div class="faqs">
+    <details open><summary>怎么换成我自己的稿子？</summary><p>在提词器右上角点「编辑稿子」，粘贴文字，或点「导入稿件」选择 TXT 文件。换行可以指定断句。点「完成」后，选好模式就能开始。</p></details>
+    <details><summary>可以关闭麦克风提词吗？</summary><p>可以。<a href="reader/index.html?mode=auto">试用定速滚动</a>，点「开始滚动」就能跟着示例稿读。点左下角的模式名称可以调整速度。语音跟读和声控滚动需要麦克风权限，语音识别还取决于浏览器支持，可能需要联网。</p></details>
+    <details><summary>怎么下载到电脑上使用？</summary><p><a href="media/suisheng-kit.zip" download="随声提词-完整体验包.zip">下载完整体验包（ZIP，约 21 MB）</a>，全部解压后双击 index.html 看宣传片，或打开 reader/index.html 直接提词。定速滚动可以离线使用。包内另附 Mac 应用和源码，适用于 Apple 芯片、macOS 13 及以上版本。应用仅本地签名，若系统限制打开，请使用网页版。</p></details>
+    <details><summary>如何调整字号、读稿线和镜像？</summary><p>点右下角的「Aa」，可以调整字号、行距和读稿线位置。使用反射式提词器时，打开「左右镜像」。想确认构图，在同一处打开前置摄像头预览。</p></details>
+    <details><summary>我的稿子保存在哪里？</summary><p>稿件和进度会保存在当前浏览器里。换设备、换网址或清除浏览器数据前，在「编辑稿子」中点「导出备份」，再到新设备上导入这个文件。隐私浏览可能无法保留草稿。</p></details>
+    <details><summary>怎样添加到手机主屏幕？</summary><p>先<a href="reader/index.html">打开提词器</a>。在 iPhone 的 Safari 里点「共享」，选择「添加到主屏幕」。安卓手机在 Chrome 菜单中选择「添加到主屏幕」或「安装应用」。</p></details>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="wrap end"><a class="brand" href="#top"><img alt="" width="29" height="29" src="media/suisheng.svg">随声提词</a><a href="https://github.com/qihang960812-netizen/suisheng-teleprompter">GitHub 源码</a><a href="reader/index.html">开始提词</a></footer>
+<dialog id="cinema" aria-label="随声提词产品宣传片"><div class="filmBox">
+ <button id="closeFilm" aria-label="关闭影片"><svg><use href="#close"/></svg></button>
+ <video id="trailer" controls playsinline preload="none" poster="media/trailer.webp" src="media/suisheng.mp4" aria-label="随声提词，54 秒功能介绍"><track label="中文字幕" kind="subtitles" srclang="zh" src="media/zh.vtt"></video>
+ <div class="filmFoot"><span>随声提词　<span>00:54</span></span><a href="media/suisheng.mp4" download="随声提词-54秒功能宣传片.mp4">下载影片</a></div>
+<nav id="chapters" aria-label="跳转到功能演示"></nav>
+</div></dialog>
+</body>
+</html>

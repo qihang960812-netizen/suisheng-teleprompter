@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0b1120">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="随声提词">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no, date=no, address=no">
+<title>随声提词</title>
+<meta name="description" content="随声提词，支持逐行语音跟读、定速滚动和前置预览。">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css?v=4">
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark" viewBox="0 0 32 32"><path stroke="#9edcff" stroke-width="3.2" d="M3 13v6m6-12v18m6-22v26"/><path fill="#6e96ff" stroke="none" d="M21 7.2A1.3 1.3 0 0 1 23 6l7.6 8.6a2.2 2.2 0 0 1 0 2.8L23 26a1.3 1.3 0 0 1-2-1.2Z"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="M13 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6m-12 4 1-4L19 2a2.12 2.12 0 0 1 3 3L12 15l-4 1Zm9-12 3 3"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v4m11-5h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m11-5v4a1 1 0 0 1-1 1h-4"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+  <symbol id="rewind" viewBox="0 0 24 24"><path d="M4 5v14"/><path d="m19 5-10 7 10 7Z" fill="currentColor" stroke-width="2.3"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="8.6" y="2" width="6.8" height="13" rx="3.4"/><path d="M5 11.8a7 7 0 0 0 14 0M12 19v3m-3.5 0h7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5a1 1 0 0 1 1.5-.87l13 7.5a1 1 0 0 1 0 1.74l-13 7.5A1 1 0 0 1 6 19.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.4"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4"/></symbol>
+  <symbol id="voice" viewBox="0 0 24 24"><path d="M3 13h4l2-8 5 14 2-9 2 3h3"/></symbol>
+  <symbol id="pace" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M9 2h6m-3 11 3-4"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<main id="app">
+  <header>
+    <h1><a class="home-link" href="../index.html" aria-label="返回随声提词首页"><img src="icon-180.png" class="logo" alt="">随声提词</a></h1>
+    <button id="edit"><svg><use href="#pencil"/></svg>编辑稿子</button>
+    <button id="focus" class="solo" aria-pressed="false" aria-label="专注模式" title="专注模式"><svg><use href="#expand"/></svg></button>
+  </header>
+  <section id="stage" aria-label="提词稿，轻点一行可定位">
+    <video id="camera" autoplay muted playsinline hidden></video>
+    <div id="paper"><div id="band" aria-hidden="true"></div><div id="lines"></div></div>
+    <button id="nextLine" aria-label="下一行" title="下一行" hidden><svg viewBox="0 0 36 22" aria-hidden="true">
+      <defs><linearGradient id="moreFade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7fbaff" stop-opacity=".12"/><stop offset="1" stop-color="#adeaff" stop-opacity=".96"/></linearGradient></defs>
+      <path d="M6 4 18 12 30 4 M6 10 18 18 30 10" stroke="url(#moreFade)" stroke-width="2.8"/>
+    </svg></button>
+    <div id="empty" hidden><strong>还没有稿子</strong><button id="newScript" class="primary done">输入或导入稿件</button></div>
+    <div id="caption" role="status"></div>
+  </section>
+  <footer>
+    <div id="info">
+      <button id="chooseMode" aria-label="选择提词模式"><svg class="accent"><use href="#wave"/></svg><span>语音跟读</span><svg class="small"><use href="#chev"/></svg></button>
+      <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="counter"><span id="timer">00:00</span><b></b><span id="percent">0%</span></div>
+    </div>
+    <input type="range" min="0" max="100" value="0" step="1" id="progress" aria-label="朗读进度">
+    <div id="transport">
+      <button id="home" class="pad" aria-label="回到开头" title="回到开头"><svg><use href="#rewind"/></svg></button>
+      <button id="toggle" class="primary"><svg><use href="#mic"/></svg><span>开始跟读</span></button>
+      <button id="display" class="pad" aria-label="字号和显示设置" title="字号和显示设置">Aa</button>
+    </div>
+  </footer>
+</main>
+<dialog id="editor" aria-labelledby="editHeading">
+  <form id="editForm">
+    <div class="sheetHead"><button type="button" data-close>取消</button><h2 id="editHeading">编辑稿子</h2><button type="submit" class="accent">完成</button></div>
+    <textarea id="draft" placeholder="输入或粘贴你要读的稿子，换行可以指定断句。" spellcheck="false" aria-label="稿件内容"></textarea>
+    <div class="tools"><button type="button" id="paste">粘贴替换</button><button type="button" id="clear">清空</button><button type="button" id="undo">撤销</button><span id="count"></span></div>
+    <div class="fileTools"><button id="import" type="button">导入稿件</button><button id="export" type="button">导出备份</button></div>
+    <input id="file" type="file" accept=".txt,.json,text/plain,application/json" hidden>
+    <p id="editNote" role="status">草稿自动保存在本机，换行可手动断句。</p>
+  </form>
+</dialog>
+<dialog id="modes" aria-labelledby="modeHeading">
+  <div class="sheetHead"><h2 id="modeHeading">提词模式</h2><button class="solo" aria-label="关闭" data-close><svg><use href="#cross"/></svg></button></div>
+  <div class="choices">
+    <button data-mode="speech"><svg><use href="#wave"/></svg><span>语音跟读<small>识别你读的内容，跟到对应的字。</small></span><svg class="check"><use href="#tick"/></svg></button>
+    <button data-mode="voice"><svg><use href="#voice"/></svg><span>声控滚动<small>有声音时滚动，安静时停下。无需识字。</small></span><svg class="check"><use href="#tick"/></svg></button>
+    <button data-mode="auto"><svg><use href="#pace"/></svg><span>定速滚动<small>按设定速度播放，无需麦克风。</small></span><svg class="check"><use href="#tick"/></svg></button>
+  </div>
+  <div id="langBox" class="setting"><label for="lang">识别语言</label><div class="pick"><select id="lang"><option value="zh-CN">普通话</option><option value="zh-HK">粤语</option><option value="zh-TW">中文（台湾）</option><option value="en-US">英语</option></select><svg class="small"><use href="#chev"/></svg></div></div>
+  <div id="speedBox"><label class="setting" for="speed">滚动速度<output id="speedOut"></output></label><input id="speed" type="range" min="45" max="480" step="5"></div>
+  <p id="modeNote"></p>
+  <button class="primary done" data-close>完成</button>
+</dialog>
+<dialog id="settings" aria-labelledby="settingsHeading">
+  <div class="sheetHead"><h2 id="settingsHeading">显示设置</h2><button class="solo" aria-label="关闭" data-close><svg><use href="#cross"/></svg></button></div>
+  <label class="setting" for="font">字号<output id="fontOut"></output></label>
+  <input type="range" id="font" min="20" max="64" step="1">
+  <label class="setting" for="spacing">行距<output id="spacingOut"></output></label>
+  <input type="range" id="spacing" min="130" max="210" step="5">
+  <label class="setting" for="anchor">读稿线位置<output id="anchorOut"></output></label>
+  <input type="range" id="anchor" min="12" max="62" step="1">
+  <label class="setting" for="flip">左右镜像<input type="checkbox" id="flip" role="switch"></label>
+  <button id="cameraToggle" class="extra" aria-pressed="false">打开前置摄像头预览</button>
+  <button id="install" class="extra" hidden>添加到主屏幕</button>
+  <p id="offlineStatus" role="status"></p>
+  <div class="pair"><button id="defaults">恢复默认</button><button class="primary done" data-close>完成</button></div>
+</dialog>
+<dialog id="installDialog" aria-labelledby="installTitle">
+  <div class="sheetHead"><h2 id="installTitle">添加到主屏幕</h2><button class="solo" aria-label="关闭" data-close><svg><use href="#cross"/></svg></button></div>
+  <p>iPhone 用 Safari 打开提词页，点「共享」后选「添加到主屏幕」。在安卓手机上，用 Chrome 打开菜单，选择「添加到主屏幕」或「安装应用」。</p>
+  <button class="primary done" data-close>知道了</button>
+</dialog>
+<dialog id="problem" aria-labelledby="errorTitle">
+  <div class="sheetHead"><h2 id="errorTitle">语音已暂停</h2><button class="solo" aria-label="关闭" data-close><svg><use href="#cross"/></svg></button></div>
+  <p id="reason"></p>
+  <button class="primary done" id="retry">再试一次</button>
+  <button id="alternative">选择其他模式</button>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<script type="module" src="./app.js?v=4"></script>
+</body></html>
